@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MONEY.HEIST.V6.PRO — License + Admin</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+  :root{--neon-blue:#00f0ff;--neon-pink:#ff00ff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Orbitron',sans-serif;background:#000;color:#fff;scroll-behavior:smooth}
+  header{position:fixed;left:0;right:0;top:0;padding:14px 22px;background:rgba(0,0,0,0.6);z-index:999}
+  nav{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+  nav h1{color:var(--neon-blue);font-size:1.05rem}
+  nav .links a{color:#fff;text-decoration:none;margin-left:14px;font-weight:700}
+  .hero{height:78vh;display:flex;align-items:center;justify-content:center;text-align:center;padding-top:48px;background:url('https://i.ytimg.com/vi/X7QqOkUMWd0/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCITlwqFUdwvw_kDm9KfFF5k87Ouw') center/cover no-repeat;position:relative}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.15),rgba(0,0,0,0.6))}
+  .hero h2{color:var(--neon-blue);font-size:3rem;text-shadow:0 0 25px rgba(0,240,255,0.15)}
+  .cta{margin-top:14px;padding:12px 34px;border-radius:999px;background:linear-gradient(90deg,var(--neon-blue),var(--neon-pink));color:#000;border:none;font-weight:800;cursor:pointer}
+  section{padding:70px 18px}
+  .wrap{max-width:1100px;margin:0 auto}
+  h2.section-title{color:var(--neon-blue);font-size:2.2rem;margin-bottom:18px}
+  .info-box{background:#111;padding:18px;border-radius:12px;border:1px solid rgba(0,240,255,0.06);color:#dfeeff}
+  .broker-box{margin-top:12px;padding:12px;border-radius:10px;background:rgba(0,0,0,0.35)}
+  .card-grid{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin-top:18px}
+  .card{width:310px;background:linear-gradient(180deg,#0b0b0c,#0e0e11);border-radius:12px;padding:14px;border:1px solid rgba(0,240,255,0.06)}
+  .card img{width:100%;border-radius:8px;margin-bottom:10px}
+  .card h3{color:var(--neon-blue);margin-bottom:8px}
+  .card p{color:#dfeeff;margin-bottom:10px}
+  .buy-btn{padding:10px 18px;border-radius:40px;background:linear-gradient(90deg,var(--neon-pink),var(--neon-blue));border:none;color:#000;font-weight:800;cursor:pointer}
+  .results-grid{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  .result{width:260px;border-radius:8px;overflow:hidden;border:1px solid rgba(0,240,255,0.04);background:#0b0b0c}
+  .result img{width:100%;display:block}
+
+  /* payment area */
+  .payment-grid{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .pay-card{width:140px;height:140px;border-radius:12px;background:#0b0b0c;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(0,240,255,0.04);cursor:pointer}
+  .pay-card i{font-size:26px;color:var(--neon-blue)}
+
+  /* floating icons */
+  .floating-left,.floating-right{position:fixed;bottom:22px;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:9999}
+  .floating-left{left:18px;background:#fff;color:#000}
+  .floating-right{right:18px;background:linear-gradient(120deg,#25D366,#17b152);color:#fff}
+
+  /* modal: bank */
+  .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:4000;align-items:center;justify-content:center}
+  .modal{width:92%;max-width:520px;background:linear-gradient(180deg,#0f0f12,#070708);border-radius:12px;padding:20px;border:2px solid rgba(0,240,255,0.06);box-shadow:0 30px 80px rgba(0,0,0,0.7);transform:translateY(24px);opacity:0;transition:all .25s}
+  .modal.show{transform:translateY(0);opacity:1}
+  .modal h3{color:var(--neon-pink);text-align:center;margin-bottom:10px}
+  .bank-grid p{background:rgba(255,255,255,0.02);padding:8px;border-radius:8px;margin-bottom:6px;color:#e6f7ff}
+  .modal .actions{display:flex;gap:10px;justify-content:center;margin-top:12px}
+  .btn-primary{padding:10px 16px;border-radius:40px;border:none;background:linear-gradient(90deg,var(--neon-pink),var(--neon-blue));color:#000;font-weight:900;cursor:pointer}
+  .btn-ghost{padding:10px 16px;border-radius:40px;border:1px solid rgba(255,255,255,0.06);color:#fff;background:transparent;cursor:pointer}
+
+  /* license modal */
+  .license-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:5000;align-items:center;justify-content:center}
+  .license-box{width:92%;max-width:480px;background:#0f0f12;padding:18px;border-radius:12px;border:1px solid rgba(0,240,255,0.06);transform:translateY(20px);opacity:0;transition:all .22s}
+  .license-box.show{transform:translateY(0);opacity:1}
+  .license-box h3{color:var(--neon-blue);text-align:center;margin-bottom:8px}
+  .license-box input{width:100%;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:#0b0b0d;color:#fff;margin-bottom:10px}
+  .download-btn{display:inline-block;padding:10px 16px;border-radius:40px;background:linear-gradient(90deg,var(--neon-blue),var(--neon-pink));color:#000;font-weight:800;text-decoration:none}
+  .download-btn[disabled]{opacity:.5;pointer-events:none}
+
+  /* admin panel */
+  .admin-panel{max-width:900px;margin:20px auto;background:#0b0b0d;border-radius:12px;padding:14px;border:1px solid rgba(0,240,255,0.04)}
+  .admin-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .admin-input, .admin-input-number{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:#0e0e10;color:#fff}
+  .key-list{margin-top:12px;max-height:260px;overflow:auto;padding:8px;border-radius:8px;background:rgba(255,255,255,0.01)}
+  .key-item{display:flex;justify-content:space-between;align-items:center;padding:8px;border-bottom:1px dashed rgba(255,255,255,0.02)}
+  .key-status{font-weight:800;padding:6px;border-radius:6px}
+  .status-unused{background:#111;color:#dfeeff}
+  .status-sent{background:#143f14;color:#b6ffd9}
+  .status-used{background:#401414;color:#ffd6d6}
+
+  footer{padding:30px 0;text-align:center;color:#888}
+  @media (max-width:720px){.card{width:94%}.card-grid{gap:12px}.results-grid{gap:8px}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <h1>MONEY.HEIST.V6.PRO</h1>
+    <div class="links">
+      <a href="#info">About</a>
+      <a href="#bots">Buy Bots</a>
+      <a href="#results">Results</a>
+      <a href="#payment">Payment</a>
+      <a href="#" onclick="openAdminLogin();return false;" style="margin-left:12px;color:var(--neon-pink)">Admin</a>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="center">
+    <h2>MONEY.HEIST.V6.PRO</h2>
+    <p style="max-width:900px;margin:0 auto">PC BOT • MOBILE BOT • AI-POWERED TRADING — 24/7. Neon-speed execution, smart entries, killzones & news-aware.</p>
+    <div style="margin-top:14px"><button class="cta" onclick="document.querySelector('#bots').scrollIntoView({behavior:'smooth'})">GET STARTED</button></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="info">
+  <div class="wrap">
+    <h2 class="section-title">ABOUT MONEY.HEIST.V6.PRO</h2>
+    <div class="info-box">
+      <h3>📌 What the Bot Does</h3>
+      <p>✔ Trades 24/7 automatically<br>✔ Uses Killzones for best entries<br>✔ Avoids high-impact news events<br>✔ Works on PC & Mobile<br>✔ AI-powered smart entries<br>✔ Supports MT4 & MT5<br>✔ Minimum deposit R300<br>✔ Trades sessions<br>✔ Accuracy rate 100%<br>✔ Trusted works on Android & iOS</p>
+      <h3 style="margin-top:12px">📌 Recommended Broker</h3>
+      <div class="broker-box">
+        <strong>EXNESS</strong>
+        <div style="margin-top:6px"><a href="https://one.exnessonelink.com/a/sgb3eifqtn?source=app&platform=mobile&pid=mobile_share" target="_blank" rel="noopener" style="color:var(--neon-blue)">https://one.exnessonelink.com/a/sgb3eifqtn?source=app&platform=mobile&pid=mobile_share</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTS -->
+<section id="bots">
+  <div class="wrap">
+    <h2 class="section-title">BUY YOUR BOT</h2>
+    <div class="card-grid">
+      <div class="card">
+        <img src="https://i.pinimg.com/564x/72/2a/b3/722ab39e0f2211278d0cf410e12955d3.jpg" alt="PC BOT">
+        <h3>PC BOT</h3>
+        <p class="price">R1500</p>
+        <p>Full PC version — plug & play, runs on Windows, MT4/MT5 compatible.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="buy-btn" onclick="openBankModal('PC BOT',1500)">Buy PC BOT</button>
+          <button class="buy-btn" onclick="openLicenseModal('PC BOT')" style="background:linear-gradient(90deg,#00f0ff,#ff00ff)">Have a license?</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://i.pinimg.com/564x/c8/7f/d5/c87fd527b8e9f8fb1c9a53fde3c86b49.jpg" alt="MOBILE BOT">
+        <h3>MOBILE BOT</h3>
+        <p class="price">R800</p>
+        <p>Mobile version for Android & iOS — recommended for on-the-go trading alerts & execution.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="buy-btn" onclick="openBankModal('MOBILE BOT',800)">Buy MOBILE BOT</button>
+          <button class="buy-btn" onclick="openLicenseModal('MOBILE BOT')" style="background:linear-gradient(90deg,#00f0ff,#ff00ff)">Have a license?</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://i.pinimg.com/564x/89/8c/a2/898ca2eb79502c23d5649edd7e735a0b.jpg" alt="V6 PRO BOT">
+        <h3>V6 PRO BOT</h3>
+        <p class="price">R500</p>
+        <p>Compact V6 PRO — fast signals, ideal for testing and small accounts.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="buy-btn" onclick="openBankModal('V6 PRO BOT',500)">Buy V6 PRO BOT</button>
+          <button class="buy-btn" onclick="openLicenseModal('V6 PRO BOT')" style="background:linear-gradient(90deg,#00f0ff,#ff00ff)">Have a license?</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="wrap">
+    <h2 class="section-title">RESULTS</h2>
+    <div class="results-grid">
+      <div class="result"><img src="https://i.pinimg.com/564x/ea/4d/c4/ea4dc452ba3e4a02c90357eb9c6dd0fe.jpg" alt=""></div>
+      <div class="result"><img src="https://i.pinimg.com/564x/df/b2/b3/dfb2b393c5c1dabc91855f9792353096.jpg" alt=""></div>
+      <div class="result"><img src="https://i.pinimg.com/564x/68/51/d0/6851d0950aec42354920e9c58e38364a.jpg" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT -->
+<section id="payment">
+  <div class="wrap">
+    <h2 class="section-title">PAYMENT METHODS</h2>
+    <p style="color:#dfeeff;margin-bottom:12px">Choose your payment method below (links open official provider pages).</p>
+    <div class="payment-grid">
+      <div class="pay-card" onclick="window.open('https://www.standardbank.co.za/','_blank')"><i class="fas fa-university"></i><div style="margin-top:8px">Standard Bank EFT</div></div>
+      <div class="pay-card" onclick="window.open('https://www.capitecbank.co.za/','_blank')"><i class="fas fa-university"></i><div style="margin-top:8px">Capitec EFT</div></div>
+      <div class="pay-card" onclick="window.open('https://www.visa.co.za/','_blank')"><i class="fab fa-cc-visa"></i><div style="margin-top:8px">Visa / Mastercard</div></div>
+      <div class="pay-card" onclick="window.open('https://www.paypal.com/','_blank')"><i class="fab fa-paypal"></i><div style="margin-top:8px">PayPal</div></div>
+      <div class="pay-card" onclick="window.open('https://www.coindesk.com/','_blank')"><i class="fab fa-bitcoin"></i><div style="margin-top:8px">Crypto (BTC/USDT)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Floating icons -->
+<div class="floating-left" title="Follow on TikTok" onclick="window.open('https://www.tiktok.com/@tysonfxtth8','_blank')"><i class="fab fa-tiktok"></i></div>
+<div class="floating-right" title="Contact on WhatsApp" onclick="window.open('https://wa.me/27678482146','_blank')"><i class="fab fa-whatsapp"></i></div>
+
+<!-- Bank modal -->
+<div id="bankBackdrop" class="modal-backdrop" style="display:none;align-items:center;justify-content:center">
+  <div class="modal" role="dialog" aria-modal="true">
+    <h3>Payment Details</h3>
+    <div id="bankProductLabel" style="text-align:center;color:#cfeeff;font-weight:700;margin-bottom:8px">--</div>
+    <div class="bank-grid">
+      <p><strong>Bank Name:</strong> Standard Bank</p>
+      <p><strong>Branch Name:</strong> PROMENADE</p>
+      <p><strong>Branch Code:</strong> 6609</p>
+      <p><strong>Account Holder:</strong> MR TYRON TD SMITH</p>
+      <p><strong>Account Number:</strong> 10219184591</p>
+      <p><strong>Account Type:</strong> CURRENT</p>
+    </div>
+
+    <div class="actions">
+      <button class="btn-primary" onclick="window.open('https://wa.me/27678482146?text=' + encodeURIComponent('Hello, I made payment for ' + bankProduct + '. Please confirm.'),'_blank')">Send proof on WhatsApp</button>
+      <button class="btn-ghost" onclick="openLicenseModal(bankProduct)">Have a license key?</button>
+      <button class="btn-ghost" onclick="closeBankModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- License modal -->
+<div id="licenseBackdrop" class="license-backdrop" style="display:none;align-items:center;justify-content:center">
+  <div id="licenseBox" class="license-box" role="dialog" aria-modal="true">
+    <h3>Enter License Key to Download</h3>
+    <div id="licenseProductLabel" style="text-align:center;color:#cfeeff;margin-bottom:8px">--</div>
+    <input id="licenseInput" placeholder="Enter license key (e.g. ABC123-XYZ789)" />
+    <div style="display:flex;gap:8px;justify-content:center;margin-top:6px">
+      <button class="btn-primary" onclick="verifyLicense()">Verify Key</button>
+      <button class="btn-ghost" onclick="closeLicenseModal()">Close</button>
+    </div>
+
+    <div id="downloadArea" style="margin-top:12px;text-align:center;display:none">
+      <!-- Developer instruction: path to uploaded file used here -->
+      <a id="downloadLink" class="download-btn" href="/mnt/data/MONEY.HEIST.ex5" download>Download PC BOT</a>
+      <div style="color:#cfeeff;margin-top:8px;font-size:0.95rem">If download doesn't start, right-click and "Save link as..."</div>
+    </div>
+
+    <div id="licenseMsg" style="margin-top:12px;text-align:center;color:#ffd6e8"></div>
+  </div>
+</div>
+
+<!-- Admin login modal -->
+<div id="adminLoginBackdrop" class="modal-backdrop" style="display:none;align-items:center;justify-content:center">
+  <div class="modal" role="dialog" aria-modal="true">
+    <h3>Admin Login</h3>
+    <div style="text-align:center;color:#cfeeff;margin-bottom:8px">Enter password</div>
+    <input id="adminPassword" placeholder="Password" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:#0b0b0d;color:#fff" />
+    <div style="display:flex;gap:8px;justify-content:center;margin-top:10px">
+      <button class="btn-primary" onclick="adminLogin()">Login</button>
+      <button class="btn-ghost" onclick="closeAdminLogin()">Cancel</button>
+    </div>
+    <div id="adminLoginMsg" style="margin-top:10px;text-align:center;color:#ffd6e8"></div>
+  </div>
+</div>
+
+<!-- Admin panel (hidden until login) -->
+<div id="adminPanel" style="display:none;padding:20px">
+  <div class="wrap admin-panel">
+    <h2 style="color:var(--neon-pink)">Admin — License Key Manager</h2>
+    <div class="admin-row" style="margin-top:8px">
+      <input id="genCount" class="admin-input" type="number" min="1" value="1" style="width:110px" />
+      <input id="buyerNumber" class="admin-input-number" placeholder="Buyer phone (e.g. 2767...)" style="width:220px" />
+      <label style="color:#cfeeff">Auto-open WhatsApp:</label>
+      <input id="autoWhats" type="checkbox" />
+      <button class="btn-primary" onclick="generateKeys()">Generate Key(s)</button>
+      <button class="btn-ghost" onclick="logoutAdmin()">Logout</button>
+    </div>
+
+    <div style="margin-top:12px;color:#cfeeff">Generated keys (stored in this browser):</div>
+    <div id="keyList" class="key-list"></div>
+    <div style="margin-top:10px;color:#cfeeff">Tip: click "Send" to open WhatsApp with the key prefilled. Mark as Used after giving it to the buyer or after redemption.</div>
+  </div>
+</div>
+
+<footer>
+  <div style="max-width:1100px;margin:0 auto;padding:24px 18px;color:#888">© MONEY.HEIST.V6.PRO</div>
+</footer>
+
+<script>
+/* ====== Modal helpers ====== */
+let bankProduct = '';
+function openBankModal(product, amount){
+  bankProduct = product || '';
+  document.getElementById('bankProductLabel').textContent = product + ' — Send payment: R' + (amount || '');
+  document.getElementById('bankBackdrop').style.display = 'flex';
+  setTimeout(()=> document.querySelector('#bankBackdrop .modal').classList.add('show'),20);
+}
+function closeBankModal(){
+  document.querySelector('#bankBackdrop .modal').classList.remove('show');
+  setTimeout(()=> document.getElementById('bankBackdrop').style.display='none',220);
+}
+
+function openLicenseModal(productName){
+  document.getElementById('licenseProductLabel').textContent = (productName || 'Product') + ' — Enter your license key';
+  document.getElementById('licenseInput').value = '';
+  document.getElementById('licenseMsg').textContent = '';
+  document.getElementById('downloadArea').style.display = 'none';
+  document.getElementById('licenseBackdrop').style.display = 'flex';
+  setTimeout(()=> document.getElementById('licenseBox').classList.add('show'),20);
+  setTimeout(()=> document.getElementById('licenseInput').focus(),160);
+}
+function closeLicenseModal(){
+  document.getElementById('licenseBox').classList.remove('show');
+  setTimeout(()=> document.getElementById('licenseBackdrop').style.display='none',200);
+}
+
+/* ====== License verification (client-side) ====== */
+/* IMPORTANT: for production, you must verify on server-side. */
+function verifyLicense(){
+  const key = (document.getElementById('licenseInput').value || '').trim();
+  const msgEl = document.getElementById('licenseMsg');
+  if(!key){ msgEl.style.color='#ffd6e8'; msgEl.textContent='Please enter a license key.'; return; }
+
+  // Read stored keys from localStorage
+  const store = JSON.parse(localStorage.getItem('mh_keys')||'[]');
+  const found = store.find(k => k.key === key);
+  if(found){
+    if(found.status === 'used'){
+      msgEl.style.color='#ffd6e8'; msgEl.textContent='This key is already used.';
+      document.getElementById('downloadArea').style.display = 'none';
+    } else {
+      msgEl.style.color='#b6ffd9'; msgEl.textContent='Key valid — download unlocked.';
+      document.getElementById('downloadArea').style.display = 'block';
+      // Optionally mark as used here or leave for manual marking in admin
+    }
+  } else {
+    msgEl.style.color='#ffd6e8'; msgEl.textContent='Invalid key. Contact support on WhatsApp.';
+    document.getElementById('downloadArea').style.display = 'none';
+  }
+}
+
+/* ====== Admin login ====== */
+const ADMIN_PASSWORD = 'TTH'; // your admin password (exact)
+function openAdminLogin(){
+  document.getElementById('adminLoginBackdrop').style.display = 'flex';
+  setTimeout(()=> document.querySelector('#adminLoginBackdrop .modal').classList.add('show'),20);
+  setTimeout(()=> document.getElementById('adminPassword').focus(),120);
+}
+function closeAdminLogin(){
+  document.querySelector('#adminLoginBackdrop .modal').classList.remove('show');
+  setTimeout(()=> document.getElementById('adminLoginBackdrop').style.display='none',180);
+}
+function adminLogin(){
+  const pw = (document.getElementById('adminPassword').value || '').trim();
+  const msg = document.getElementById('adminLoginMsg');
+  if(!pw){ msg.style.color='#ffd6e8'; msg.textContent='Enter password.'; return; }
+  if(pw === ADMIN_PASSWORD){
+    msg.style.color='#b6ffd9'; msg.textContent='Welcome.';
+    closeAdminLogin();
+    openAdminPanel();
+  } else { msg.style.color='#ffd6e8'; msg.textContent='Wrong password.'; }
+}
+function openAdminPanel(){ document.getElementById('adminPanel').style.display='block'; refreshKeyList(); window.scrollTo({top:0,behavior:'smooth'}); }
+
+/* ====== Key generation & management ====== */
+function makeKey(){
+  // create reasonably random key: XXXX-XXXX-XXXX
+  const A = Math.random().toString(36).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(2,6);
+  const B = Math.random().toString(36).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(2,6);
+  const C = Math.random().toString(36).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(2,6);
+  return `${A}-${B}-${C}`;
+}
+
+function getStoredKeys(){ return JSON.parse(localStorage.getItem('mh_keys')||'[]'); }
+function setStoredKeys(arr){ localStorage.setItem('mh_keys', JSON.stringify(arr)); }
+
+function generateKeys(){
+  const count = Math.max(1, parseInt(document.getElementById('genCount').value || '1'));
+  const buyer = (document.getElementById('buyerNumber').value || '').trim(); // e.g. 2767...
+  const autoWhats = document.getElementById('autoWhats').checked;
+  const store = getStoredKeys();
+  const created = [];
+  for(let i=0;i<count;i++){
+    const key = makeKey();
+    const obj = { key, status:'unused', created_at: Date.now(), product: 'PC BOT' };
+    store.push(obj);
+    created.push(obj);
+    // optionally open WhatsApp per key
+    if(autoWhats && buyer){
+      // prefill text and open wa.me
+      const text = encodeURIComponent(`Hello, your license key: ${key}\nProduct: ${obj.product}\nPlease keep this safe.`);
+      // open new window/tab
+      window.open('https://wa.me/' + encodeURIComponent(buyer) + '?text=' + text, '_blank');
+      // mark as sent since we attempted to send (admin can set 'sent' explicitly)
+      obj.status = 'sent';
+    }
+  }
+  setStoredKeys(store);
+  refreshKeyList();
+  // show a quick toast (simple)
+  alert(created.length + ' key(s) generated.');
+}
+
+function refreshKeyList(){
+  const store = getStoredKeys();
+  const container = document.getElementById('keyList');
+  container.innerHTML = '';
+  if(store.length === 0){ container.innerHTML = '<div style="color:#cfeeff">No keys yet.</div>'; return; }
+  store.slice().reverse().forEach(k=>{
+    const div = document.createElement('div'); div.className='key-item';
+    const left = document.createElement('div'); left.style.wordBreak='break-all';
+    left.innerHTML = `<div style="font-weight:900;color:#fff">${k.key}</div><div style="font-size:0.9rem;color:#cfeeff">Product: ${k.product || 'PC BOT'} • Created: ${new Date(k.created_at).toLocaleString()}</div>`;
+    const right = document.createElement('div'); right.style.display='flex'; right.style.gap='8px'; right.style.alignItems='center';
+    const status = document.createElement('div'); status.className='key-status ' + (k.status==='unused'?'status-unused':k.status==='sent'?'status-sent':'status-used'); status.textContent = k.status.toUpperCase();
+    const sendBtn = document.createElement('button'); sendBtn.className='btn-ghost'; sendBtn.textContent='Send';
+    sendBtn.onclick = ()=> sendKeyViaWhats(k.key);
+    const markUsed = document.createElement('button'); markUsed.className='btn-ghost'; markUsed.textContent='Mark Used';
+    markUsed.onclick = ()=>{
+      if(confirm('Mark key '+k.key+' as USED?')){ updateKeyStatus(k.key,'used'); }
+    };
+    const delBtn = document.createElement('button'); delBtn.className='btn-ghost'; delBtn.textContent='Delete';
+    delBtn.onclick = ()=>{
+      if(confirm('Delete key '+k.key+'?')){ deleteKey(k.key); }
+    };
+    right.appendChild(status); right.appendChild(sendBtn); right.appendChild(markUsed); right.appendChild(delBtn);
+    div.appendChild(left); div.appendChild(right);
+    container.appendChild(div);
+  });
+}
+
+function sendKeyViaWhats(key){
+  const phone = prompt('Enter buyer phone number with country code (e.g. 2767...):');
+  if(!phone) return;
+  const text = encodeURIComponent(`Hello, here is your license key:\n${key}\nProduct: PC BOT\nKeep it safe.`);
+  window.open('https://wa.me/' + encodeURIComponent(phone) + '?text=' + text, '_blank');
+  // update status to 'sent'
+  updateKeyStatus(key,'sent');
+}
+
+function updateKeyStatus(key, status){
+  const store = getStoredKeys();
+  const idx = store.findIndex(k=>k.key===key);
+  if(idx>=0){ store[idx].status = status; setStoredKeys(store); refreshKeyList(); }
+}
+
+function deleteKey(key){
+  let store = getStoredKeys();
+  store = store.filter(k=>k.key !== key);
+  setStoredKeys(store); refreshKeyList();
+}
+
+/* Admin helpers */
+function logoutAdmin(){ document.getElementById('adminPanel').style.display='none'; alert('Logged out.') }
+
+/* ======= Admin login close ======= */
+function closeAdminLogin(){ document.querySelector('#adminLoginBackdrop .modal').classList.remove('show'); setTimeout(()=> document.getElementById('adminLoginBackdrop').style.display='none',200); }
+
+/* ======= License modal close ======= */
+function closeLicenseModal(){ document.getElementById('licenseBox').classList.remove('show'); setTimeout(()=> document.getElementById('licenseBackdrop').style.display='none',200); }
+
+/* Close bank modal helper already above - ensure defined */
+function closeBankModal(){ document.querySelector('#bankBackdrop .modal').classList.remove('show'); setTimeout(()=> document.getElementById('bankBackdrop').style.display='none',220); }
+
+/* ====== Utilities for testing / initial load ====== */
+(function init(){
+  // ensure mh_keys exists
+  if(!localStorage.getItem('mh_keys')) localStorage.setItem('mh_keys', JSON.stringify([]));
+  // optionally load admin panel if unlocked earlier (not implemented for security)
+  // refresh key list only when admin opens
+})();
+</script>
+</body>
+</html>

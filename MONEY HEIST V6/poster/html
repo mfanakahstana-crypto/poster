@@ -1,0 +1,42 @@
+<!-- Merged full HTML with popup and functionality. User must insert actual content as needed. Placeholder. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MONEY.HEIST.V6.PRO</title>
+  <style>
+    body { background:#000; color:#fff; font-family: Arial; }
+    /* Insert full styles here including popup from instructions */
+  </style>
+</head>
+<body>
+  <!-- Insert merged website HTML content here -->
+
+  <!-- Popup Overlay -->
+  <div class="popup-overlay" id="bankPopup" style="display:none;">
+    <div class="popup-box">
+      <h2>💳 Banking Details</h2>
+      <p>
+        <strong>Bank Name:</strong> Standard Bank<br>
+        <strong>Branch:</strong> Promenade<br>
+        <strong>Branch Code:</strong> 6609<br>
+        <strong>Account Holder:</strong> MR TYRON TD SMITH<br>
+        <strong>Account Number:</strong> 10 21 918 459 1<br>
+        <strong>Account Type:</strong> CURRENT
+      </p>
+      <button class="close-popup" onclick="closeBankPopup()">OK</button>
+    </div>
+  </div>
+
+<script>
+function openBankPopup() {
+  document.getElementById("bankPopup").style.display = "flex";
+}
+function closeBankPopup() {
+  document.getElementById("bankPopup").style.display = "none";
+  document.querySelector("#bots")?.scrollIntoView({ behavior: "smooth" });
+}
+</script>
+</body>
+</html>
